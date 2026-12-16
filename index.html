@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chattogram Polytechnic Institute</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+:root{
+--bg:#050b18;--cyan:#00eaff;--blue:#087cff;
+--white:#f3faff;--muted:#9bb2cc;
+}
+body{background:var(--bg);color:var(--white);font-family:Arial,sans-serif;overflow-x:hidden}
+body::before{
+content:"";position:fixed;inset:0;pointer-events:none;
+background:radial-gradient(circle at 15% 20%,#07366b55,transparent 35%),radial-gradient(circle at 85% 70%,#004c7750,transparent 35%);
+z-index:-1;
+}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+
+/* HEADER */
+header{
+position:sticky;top:0;z-index:50;display:flex;
+justify-content:space-between;align-items:center;
+padding:17px 7%;background:#071326dd;
+backdrop-filter:blur(15px);border-bottom:1px solid #00eaff30;
+}
+.logo{font-size:20px;font-weight:bold;color:var(--cyan);letter-spacing:1px;text-shadow:0 0 12px #00eaff80}
+.menu-toggle{
+background:transparent;border:1px solid var(--cyan);color:var(--cyan);
+width:48px;height:40px;border-radius:9px;font-size:22px;
+letter-spacing:3px;transition:.3s;
+}
+.menu-toggle:hover{background:var(--cyan);color:#00101b}
+
+/* MENU OVERLAY */
+.menu-overlay{
+position:fixed;inset:0;z-index:100;display:flex;
+justify-content:center;align-items:center;padding:20px;
+background:#0009;backdrop-filter:blur(0);
+-webkit-backdrop-filter:blur(0);opacity:0;visibility:hidden;
+pointer-events:none;
+transition:opacity .45s ease,backdrop-filter .55s ease,visibility .45s;
+}
+.menu-overlay.active{
+opacity:1;visibility:visible;pointer-events:auto;
+backdrop-filter:blur(13px);-webkit-backdrop-filter:blur(13px);
+}
+
+/* MORPH ANIMATION */
+.menu-morph{
+position:fixed;z-index:150;display:flex;
+justify-content:center;align-items:center;overflow:hidden;
+background:linear-gradient(145deg,#102b48,#071326);
+border:1px solid var(--cyan);border-radius:10px;
+box-shadow:0 0 25px #00eaff50;pointer-events:none;
+transition:left .65s cubic-bezier(.2,.8,.2,1),
+top .65s cubic-bezier(.2,.8,.2,1),
+width .65s cubic-bezier(.2,.8,.2,1),
+height .65s cubic-bezier(.2,.8,.2,1),
+border-radius .65s ease,box-shadow .65s ease;
+}
+.menu-morph.expanded{border-radius:22px;box-shadow:0 0 45px #00cfff45}
+
+/* POPUP MENU */
+.popup-menu{
+position:relative;width:100%;max-width:330px;
+padding:48px 22px 25px;
+border:1px solid #00eaff70;border-radius:22px;
+background:linear-gradient(145deg,#102b48f5,#071326f5);
+box-shadow:0 0 35px #00cfff30;
+transform:scale(.94);opacity:0;
+transition:opacity .35s ease,transform .4s cubic-bezier(.2,.8,.2,1);
+z-index:101;
+}
+.menu-overlay.active .popup-menu.show-content{transform:scale(1);opacity:1}
+
+.popup-close{
+position:absolute;top:10px;right:13px;
+border:none;background:transparent;color:var(--cyan);font-size:28px;
+}
+.popup-menu h2{text-align:center;color:var(--cyan);letter-spacing:4px}
+.menu-subtitle{text-align:center;color:var(--muted);font-size:12px;margin:8px 0 18px}
+
+.popup-menu a{
+display:block;padding:11px 14px;margin:7px 0;
+border:1px solid #00eaff25;border-radius:10px;
+background:#ffffff08;transition:.3s;
+opacity:0;transform:translateY(12px);
+}
+.popup-menu.show-content a{animation:menuItemIn .45s ease forwards}
+.popup-menu.show-content a:nth-of-type(1){animation-delay:.08s}
+.popup-menu.show-content a:nth-of-type(2){animation-delay:.14s}
+.popup-menu.show-content a:nth-of-type(3){animation-delay:.20s}
+.popup-menu.show-content a:nth-of-type(4){animation-delay:.26s}
+.popup-menu.show-content a:nth-of-type(5){animation-delay:.32s}
+.popup-menu.show-content a:nth-of-type(6){animation-delay:.38s}
+@keyframes menuItemIn{to{opacity:1;transform:translateY(0)}}
+.popup-menu a:hover{background:#00eaff18;border-color:var(--cyan);transform:translateX(5px);color:var(--cyan)}
+.popup-footer{text-align:center;font-size:10px;letter-spacing:2px;color:#6d91ad;margin-top:17px}
+
+/* HERO */
+.hero{
+min-height:80vh;display:flex;flex-direction:column;
+justify-content:center;align-items:center;text-align:center;padding:65px 20px;
+}
+.hero-tag{color:var(--cyan);border:1px solid #00eaff60;padding:8px 17px;border-radius:30px;font-size:12px;letter-spacing:2px;margin-bottom:25px}
+.hero h1{font-size:clamp(34px,7vw,65px);line-height:1.15;margin-bottom:20px}
+.hero h1 span{color:var(--cyan);text-shadow:0 0 25px #00eaff70}
+.hero p{max-width:600px;color:var(--muted);line-height:1.8}
+.hero-btn{margin-top:30px;padding:13px 25px;background:var(--cyan);color:#00101b;border-radius:30px;font-weight:bold;box-shadow:0 0 22px #00eaff50;transition:.3s}
+.hero-btn:hover{transform:translateY(-2px);box-shadow:0 0 30px #00eaff90}
+
+/* SECTIONS */
+section{padding:75px 7%;scroll-margin-top:75px}
+.section-heading{text-align:center;margin-bottom:45px}
+.section-heading h2{font-size:30px;color:var(--cyan);margin-bottom:12px}
+.section-heading p{color:var(--muted);font-size:14px}
+
+/* ORBIT */
+.universe{width:100%;min-height:430px;display:flex;justify-content:center;align-items:center;position:relative;overflow:hidden}
+.orbit-system{position:relative;width:340px;height:340px;display:flex;justify-content:center;align-items:center}
+.core{
+position:absolute;width:100px;height:100px;border-radius:50%;
+background:radial-gradient(circle at 35% 30%,#a6ffff,#00aaff 45%,#073a88);
+box-shadow:0 0 25px #00eaff,0 0 65px #008cff,0 0 110px #0066ff70;
+z-index:3;animation:pulse 3s infinite alternate;
+}
+.core::after{content:"CPI";position:absolute;inset:0;display:grid;place-items:center;font-weight:bold;letter-spacing:1px;color:#00182b}
+@keyframes pulse{from{transform:scale(.95)}to{transform:scale(1.08)}}
+.orbit-track{position:absolute;border:1px solid #00eaff85;border-radius:50%;box-shadow:0 0 15px #00eaff35;pointer-events:none}
+.orbit-track.one{width:155px;height:155px;animation:orbitSpin 8s linear infinite}
+.orbit-track.two{width:230px;height:230px;border-color:#087cffaa;animation:orbitSpin 13s linear infinite reverse}
+.orbit-track.three{width:310px;height:310px;border-color:#00eaff60;animation:orbitSpin 19s linear infinite}
+@keyframes orbitSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.orbit-track::before{content:"";position:absolute;top:-5px;left:50%;width:10px;height:10px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan),0 0 25px var(--cyan)}
+.orbit-label{
+position:absolute;z-index:5;padding:9px 13px;border-radius:20px;
+font-size:12px;font-weight:bold;color:white;background:#071a32;
+border:1px solid var(--cyan);box-shadow:0 0 13px #00eaff45;
+white-space:nowrap;transition:background .3s,color .3s,box-shadow .3s;
+}
+.orbit-label:hover,.orbit-label.active-dept{color:#00101b;background:var(--cyan);box-shadow:0 0 22px var(--cyan)}
+.pos1{top:0;left:50%;transform:translateX(-50%)}
+.pos2{top:23%;right:0}
+.pos3{bottom:23%;right:0}
+.pos4{bottom:0;left:50%;transform:translateX(-50%)}
+.pos5{bottom:23%;left:0}
+.pos6{top:23%;left:0}
+.pos7{top:50%;left:50%;transform:translate(-50%,-50%)}
+
+/* DEPARTMENT PANEL */
+.department-panel{
+display:none;max-width:750px;margin:25px auto 0;padding:30px 25px;
+border:1px solid #00eaff60;border-radius:20px;
+background:linear-gradient(145deg,#102440,#071326);
+box-shadow:0 0 35px #00eaff22;overflow:hidden;
+scroll-margin-top:110px;opacity:0;transform:translateY(25px);
+transition:opacity .45s ease,transform .45s ease;
+}
+.department-panel.active{display:block}
+.department-panel.revealed{opacity:1;transform:translateY(0)}
+.selected-name{
+display:flex;justify-content:center;align-items:center;text-align:center;
+color:var(--cyan);font-size:clamp(18px,4vw,26px);font-weight:bold;
+padding:10px;min-height:52px;opacity:0;transform:scale(.9);
+transition:opacity .35s ease,transform .35s ease;
+}
+.selected-name.visible{opacity:1;transform:scale(1)}
+.selected-name span{display:inline-block;text-shadow:0 0 18px #00eaff90}
+.department-info{
+max-height:0;opacity:0;overflow:hidden;transform:translateY(18px);
+transition:max-height .6s ease,opacity .5s ease,transform .5s ease;
+}
+.department-info.visible{max-height:600px;opacity:1;transform:translateY(0)}
+.department-info h3{color:var(--cyan);text-align:center;margin:10px 0 14px;font-size:20px}
+.department-info p{color:var(--muted);line-height:1.85;text-align:center;font-size:15px}
+.detail-tag{display:inline-block;margin:8px auto 12px;padding:7px 16px;border:1px solid #00eaff50;border-radius:20px;color:var(--cyan);font-size:12px;letter-spacing:1.5px}
+.detail-center{text-align:center}
+.close-details{display:block;margin:24px auto 0;background:transparent;border:1px solid var(--cyan);color:var(--cyan);padding:9px 24px;border-radius:20px;transition:.3s}
+.close-details:hover{background:var(--cyan);color:#00101b}
+
+/* FLOATING CLONE */
+.floating-clone{
+position:fixed;z-index:250;margin:0;pointer-events:none;
+display:flex;justify-content:center;align-items:center;
+background:#00eaff;color:#00101b;font-weight:bold;border-radius:22px;
+box-shadow:0 0 30px #00eaff,0 0 60px #008cff90;
+transition:top .8s cubic-bezier(.22,1,.36,1),left .8s cubic-bezier(.22,1,.36,1),width .8s cubic-bezier(.22,1,.36,1),height .8s cubic-bezier(.22,1,.36,1),font-size .8s ease,opacity .35s ease;
+}
+
+/* CARDS */
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.card{padding:25px;background:linear-gradient(145deg,#102440,#091629);border:1px solid #00eaff25;border-radius:15px;transition:.3s}
+.card:hover{transform:translateY(-7px);border-color:var(--cyan);box-shadow:0 10px 30px #00eaff15}
+.card .emoji{font-size:30px;margin-bottom:15px}
+.card h3{color:var(--cyan);margin-bottom:12px}
+.card p{color:var(--muted);font-size:14px;line-height:1.7}
+
+/* INFO */
+.info-box{max-width:850px;margin:auto;padding:30px;background:#0b1c34;border:1px solid #00eaff25;border-radius:17px;text-align:center}
+.info-box p{color:var(--muted);line-height:1.9}
+.notice-item{text-align:left;padding:17px 20px;margin:14px 0;border:1px solid var(--cyan);border-radius:12px;background:#071933b8;box-shadow:0 0 12px #00eaff35,inset 0 0 8px #00eaff18;transition:.3s}
+.notice-item:hover{border-color:#7cf6ff;box-shadow:0 0 20px #00eaff75,inset 0 0 12px #00eaff28;transform:translateY(-2px)}
+
+/* FOOTER */
+footer{padding:30px 15px;text-align:center;background:#030914;border-top:1px solid #00eaff25}
+footer p{color:var(--muted);font-size:13px;line-height:1.8}
+footer span{color:var(--cyan)}
+
+/* MOBILE */
+@media(max-width:600px){
+header{padding:15px 5%}
+.logo{font-size:16px}
+.hero{min-height:75vh}
+section{padding:60px 5%}
+.universe{min-height:370px}
+.orbit-system{transform:scale(.85)}
+.orbit-label{font-size:10px;padding:8px 9px}
+.section-heading h2{font-size:25px}
+.department-panel{padding:20px 15px}
+.popup-menu{max-width:330px;padding:46px 18px 22px}
+.popup-menu a{padding:10px 12px;margin:6px 0}
+}
+@media(max-width:360px){.orbit-system{transform:scale(.72)}}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">Chottogram Polytechnic Institute</div>
+<button class="menu-toggle" id="menuButton" onclick="toggleMenu()" aria-label="Open menu">•••</button>
+</header>
+
+<div class="menu-overlay" id="menuOverlay" onclick="closeMenu()">
+<div class="popup-menu" id="popupMenu" onclick="event.stopPropagation()">
+<button class="popup-close" onclick="closeMenu()">×</button>
+<h2>EXPLORE</h2>
+<p class="menu-subtitle">NAVIGATE YOUR FUTURE</p>
+<a href="#home" onclick="closeMenu()">Home</a>
+<a href="#departments" onclick="closeMenu()">Departments</a>
+<a href="#academic" onclick="closeMenu()">Academic</a>
+<a href="#notice" onclick="closeMenu()">Notice Board</a>
+<a href="#about" onclick="closeMenu()">About Us</a>
+<a href="#contact" onclick="closeMenu()">Contact</a>
+<div class="popup-footer">TECHNOLOGY • INNOVATION • FUTURE</div>
+</div>
+</div>
+
+<main>
+<section class="hero" id="home">
+<div class="hero-tag">WELCOME TO OUR INSTITUTE</div>
+<h1>BUILD YOUR <span>FUTURE</span><br>WITH CPI</h1>
+<p>Explore the world of engineering, innovation and technology. Learn new skills and prepare yourself for a brighter future.</p>
+<a href="#departments" class="hero-btn">Explore Departments →</a>
+</section>
+
+<section id="departments">
+<div class="section-heading">
+<h2>Our Departments</h2>
+<p>Click any Department name to see its details</p>
+</div>
+<div class="universe">
+<div class="orbit-system">
+<div class="orbit-track one"></div>
+<div class="orbit-track two"></div>
+<div class="orbit-track three"></div>
+<div class="core"></div>
+<button class="orbit-label pos1" onclick="showDept('CST',this)">CST</button>
+<button class="orbit-label pos2" onclick="showDept('ENT',this)">ENT</button>
+<button class="orbit-label pos3" onclick="showDept('ET',this)">ET</button>
+<button class="orbit-label pos4" onclick="showDept('MT',this)">MT</button>
+<button class="orbit-label pos5" onclick="showDept('CT',this)">CT</button>
+<button class="orbit-label pos6" onclick="showDept('PT',this)">PT</button>
+<button class="orbit-label pos7" onclick="showDept('ENVT',this)">ENVT</button>
+</div>
+</div>
+
+<div class="department-panel" id="departmentPanel">
+<div class="selected-name" id="selectedName"><span id="selectedNameText"></span></div>
+<div class="department-info" id="departmentInfo">
+<div class="detail-center"><span class="detail-tag" id="departmentCode"></span></div>
+<h3 id="departmentTitle"></h3>
+<p id="departmentDescription"></p>
+<button class="close-details" onclick="hideDept()">Close Details</button>
+</div>
+</div>
+</section>
+
+<section id="academic">
+<div class="section-heading"><h2>Academic Information</h2><p>Learn, develop and achieve your goals</p></div>
+<div class="card-grid">
+<div class="card"><div class="emoji">📚</div><h3>Curriculum</h3><p>Information about courses, subjects and semesters.</p></div>
+<div class="card"><div class="emoji">📝</div><h3>Examinations</h3><p>Examination information, schedules and results.</p></div>
+<div class="card"><div class="emoji">🎓</div><h3>Admission</h3><p>Information about admission and academic requirements.</p></div>
+</div>
+</section>
+
+<section id="notice">
+<div class="section-heading"><h2>Notice Board</h2><p>Latest announcements and updates</p></div>
+<div class="info-box">
+<div class="notice-item"><h3>Welcome to Polytechnic Website</h3><p>Institute information and updates will be published here.</p></div>
+<div class="notice-item"><h3>Academic Updates</h3><p>Academic schedules and examination notices will appear here.</p></div>
+<div class="notice-item"><h3>Admission Information</h3><p>Admission-related announcements will be available here.</p></div>
+</div>
+</section>
+
+<section id="about">
+<div class="section-heading"><h2>About Us</h2><p>Our vision and mission</p></div>
+<div class="info-box"><p>Welcome to our Polytechnic Institute website. Our goal is to provide students with useful academic information and introduce different engineering fields. We believe in technology, creativity, innovation and practical learning.</p></div>
+</section>
+
+<section id="contact">
+<div class="section-heading"><h2>Contact Us</h2><p>Get in touch with our institute</p></div>
+<div class="info-box">
+<p><strong>Institute:</strong> Chattogram Polytechnic Institute<br><br>
+<strong>Email:</strong> info@ctgpoly.gov.bd<br><br>
+<strong>Phone:</strong> Add your contact number<br><br>
+<strong>Address:</strong> Nasirabad, Chattogram, Bangladesh</p>
+</div>
+</section>
+</main>
+
+<footer>
+<p>© 2026 <span>CHATTOGRAM POLYTECHNIC INSTITUTE</span><br>Designed with 💙 Technology & Innovation</p>
+</footer>
+
+<script>
+/* MENU MORPH */
+let menuIsOpen=false;
+let menuAnimating=false;
+let morphElement=null;
+
+const menuButton=document.getElementById("menuButton");
+const menuOverlay=document.getElementById("menuOverlay");
+const popupMenu=document.getElementById("popupMenu");
+
+function toggleMenu(){
+if(menuAnimating)return;
+menuIsOpen?closeMenu():openMenu();
+}
+
+function openMenu(){
+if(menuIsOpen||menuAnimating)return;
+menuAnimating=true;
+menuIsOpen=true;
+
+const start=menuButton.getBoundingClientRect();
+const clone=document.createElement("div");
+clone.className="menu-morph";
+clone.innerHTML="•••";
+clone.style.left=start.left+"px";
+clone.style.top=start.top+"px";
+clone.style.width=start.width+"px";
+clone.style.height=start.height+"px";
+document.body.appendChild(clone);
+morphElement=clone;
+
+menuButton.style.opacity="0";
+menuOverlay.classList.add("active");
+
+const width=Math.min(330,window.innerWidth-40);
+const height=Math.min(390,window.innerHeight-40);
+const left=(window.innerWidth-width)/2;
+const top=(window.innerHeight-height)/2;
+
+requestAnimationFrame(()=>requestAnimationFrame(()=>{
+clone.classList.add("expanded");
+clone.style.left=left+"px";
+clone.style.top=top+"px";
+clone.style.width=width+"px";
+clone.style.height=height+"px";
+}));
+
+setTimeout(()=>{
+if(!menuIsOpen)return;
+clone.remove();
+morphElement=null;
+popupMenu.classList.add("show-content");
+menuAnimating=false;
+},700);
+}
+
+function closeMenu(){
+if(!menuIsOpen||menuAnimating)return;
+menuAnimating=true;
+menuIsOpen=false;
+popupMenu.classList.remove("show-content");
+
+const start=menuButton.getBoundingClientRect();
+const width=Math.min(330,window.innerWidth-40);
+const height=Math.min(390,window.innerHeight-40);
+
+const clone=document.createElement("div");
+clone.className="menu-morph expanded";
+clone.style.left=((window.innerWidth-width)/2)+"px";
+clone.style.top=((window.innerHeight-height)/2)+"px";
+clone.style.width=width+"px";
+clone.style.height=height+"px";
+document.body.appendChild(clone);
+morphElement=clone;
+
+menuOverlay.classList.remove("active");
+
+requestAnimationFrame(()=>requestAnimationFrame(()=>{
+clone.classList.remove("expanded");
+clone.style.left=start.left+"px";
+clone.style.top=start.top+"px";
+clone.style.width=start.width+"px";
+clone.style.height=start.height+"px";
+}));
+
+setTimeout(()=>{
+clone.remove();
+morphElement=null;
+menuButton.style.opacity="1";
+menuAnimating=false;
+},700);
+}
+
+document.addEventListener("keydown",event=>{
+if(event.key==="Escape"&&menuIsOpen)closeMenu();
+});
+
+/* DEPARTMENT DATABASE */
+const departments={
+CST:{
+code:"CST",title:"Computer Science and Technology",
+description:"Computer Science and Technology focuses on computer programming, software development, web design, database management, networking, cybersecurity and modern information technology. Students learn to develop software, solve computational problems and work with computer systems."
+},
+ENT:{
+code:"ENT",title:"Electronics Technology",
+description:"Electronics Technology focuses on electronic components, analog and digital circuits, communication systems, microcontrollers, measurement instruments and electronic equipment. Students learn how electronic devices and systems work."
+},
+ET:{
+code:"ET",title:"Electrical Technology",
+description:"Electrical Technology covers electrical circuits, electrical machines, motors, generators, wiring, power distribution and electrical safety. Students learn about electrical installation, maintenance and practical electrical systems."
+},
+MT:{
+code:"MT",title:"Mechanical Technology",
+description:"Mechanical Technology focuses on machines, manufacturing processes, engineering materials, workshop practices, mechanical design and maintenance. Students learn how machines are designed, operated and maintained."
+},
+CT:{
+code:"CT",title:"Civil Technology",
+description:"Civil Technology focuses on building construction, roads, bridges, surveying, structural materials, estimation and construction management. Students learn the fundamentals of infrastructure development."
+},
+PT:{
+code:"PT",title:"Power Technology",
+description:"Power Technology focuses on power generation, transmission, distribution, power plants, electrical energy systems and related equipment. Students learn about the systems used to produce and deliver electrical energy."
+},
+ENVT:{
+code:"ENVT",title:"Environmental Technology",
+description:"Environmental Technology focuses on environmental protection, pollution control, waste management, water treatment, air quality and sustainable development. Students learn about technology that helps protect the environment."
+}
+};
+
+/* DEPARTMENT ANIMATION */
+let animationNumber=0;
+
+function showDept(code,button){
+const data=departments[code];
+if(!data||!button)return;
+
+animationNumber++;
+const currentAnimation=animationNumber;
+
+document.querySelectorAll(".orbit-label").forEach(btn=>btn.classList.remove("active-dept"));
+button.classList.add("active-dept");
+document.querySelectorAll(".floating-clone").forEach(item=>item.remove());
+
+const panel=document.getElementById("departmentPanel");
+const nameBox=document.getElementById("selectedName");
+const nameText=document.getElementById("selectedNameText");
+const info=document.getElementById("departmentInfo");
+
+info.classList.remove("visible");
+nameBox.classList.remove("visible");
+panel.classList.remove("revealed");
+
+nameText.innerText=data.title;
+document.getElementById("departmentCode").innerText="DEPARTMENT : "+data.code;
+document.getElementById("departmentTitle").innerText=data.title;
+document.getElementById("departmentDescription").innerText=data.description;
+
+panel.classList.add("active");
+
+const start=button.getBoundingClientRect();
+const clone=document.createElement("div");
+clone.className="floating-clone";
+clone.innerText=data.code;
+clone.style.left=start.left+"px";
+clone.style.top=start.top+"px";
+clone.style.width=start.width+"px";
+clone.style.height=start.height+"px";
+clone.style.fontSize="12px";
+document.body.appendChild(clone);
+
+panel.scrollIntoView({behavior:"smooth",block:"center"});
+requestAnimationFrame(()=>panel.classList.add("revealed"));
+
+setTimeout(()=>{
+if(currentAnimation!==animationNumber){clone.remove();return}
+const target=nameBox.getBoundingClientRect();
+const targetWidth=Math.min(Math.max(start.width*2.2,190),target.width);
+const targetHeight=42;
+const endLeft=target.left+(target.width-targetWidth)/2;
+const endTop=target.top+(target.height-targetHeight)/2;
+
+clone.innerText=data.title;
+clone.style.left=endLeft+"px";
+clone.style.top=endTop+"px";
+clone.style.width=targetWidth+"px";
+clone.style.height=targetHeight+"px";
+clone.style.fontSize="15px";
+},180);
+
+setTimeout(()=>{
+if(currentAnimation!==animationNumber)return;
+clone.style.opacity="0";
+nameBox.classList.add("visible");
+info.classList.add("visible");
+setTimeout(()=>clone.remove(),350);
+},960);
+}
+
+function hideDept(){
+animationNumber++;
+document.querySelectorAll(".orbit-label").forEach(btn=>btn.classList.remove("active-dept"));
+
+const panel=document.getElementById("departmentPanel");
+const info=document.getElementById("departmentInfo");
+const nameBox=document.getElementById("selectedName");
+
+info.classList.remove("visible");
+nameBox.classList.remove("visible");
+panel.classList.remove("revealed");
+document.querySelectorAll(".floating-clone").forEach(item=>item.remove());
+
+document.getElementById("departments").scrollIntoView({behavior:"smooth",block:"start"});
+setTimeout(()=>panel.classList.remove("active"),400);
+}
+</script>
+
+</body>
+</html>
